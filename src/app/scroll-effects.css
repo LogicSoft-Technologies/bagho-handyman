@@ -1,0 +1,348 @@
+/* Scroll-linked details use CSS timelines so hydration never changes markup. */
+.page-scroll-progress {
+  position: fixed;
+  z-index: 51;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #267968, var(--gold));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+body:has(.bagho-nav-overlay[open]) .page-scroll-progress { display: none; }
+
+.sequence-frame img { transform: scale(1.06); }
+.service-index-row {
+  background-image: linear-gradient(#267968, #267968);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 2px;
+  transition: background-size 450ms cubic-bezier(.22, 1, .36, 1), color 200ms ease;
+}
+.service-index-row:hover, .service-index-row:focus-visible { background-size: 100% 2px; }
+
+@supports (animation-timeline: scroll()) {
+  .page-scroll-progress {
+    animation: page-progress linear both;
+    animation-timeline: scroll(root block);
+    animation-duration: auto;
+  }
+  .photo-sequence { view-timeline-name: --photo-sequence; }
+  .sequence-frame img {
+    animation: photo-drift linear both;
+    animation-timeline: --photo-sequence;
+    animation-range: cover 0% cover 100%;
+    animation-duration: auto;
+  }
+  .work-row { view-timeline-name: --work-row; }
+  .work-row strong {
+    position: relative;
+    justify-self: start;
+    max-width: 100%;
+    text-decoration: none;
+  }
+  .work-row::after {
+    content: "";
+    position: absolute;
+    top: 52%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #267968;
+
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: draw-check-line linear both;
+    animation-timeline: --work-row;
+    animation-range: entry 0% cover 95%;
+    animation-duration: auto;
+  }
+  .work-check {
+    animation: check-appear linear both;
+    animation-timeline: --work-row;
+    animation-range: entry 0% cover 95%;
+    animation-duration: auto;
+  }
+}
+@keyframes page-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes photo-drift {
+  from { transform: translateY(-2%) scale(1.08); }
+  to { transform: translateY(2%) scale(1.08); }
+}
+@keyframes draw-check-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes check-appear {
+  from { opacity: .25; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-scroll-progress { display: none; }
+  .sequence-frame img { animation: none; transform: none; }
+  .work-row::after, .work-check { animation: none; }
+  .service-index-row { transition: none; }
+}
+
+
+/* The mobile gallery keeps its image and changing caption together. */
+.sequence-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.sequence-mobile-copy { display: none; }
+@media (max-width: 760px) {
+  .photo-sequence-layout { display: block; }
+  .sequence-visual {
+    top: calc(var(--header-height) + .5rem);
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: var(--navy-deep);
+  }
+  .sequence-media {
+    height: clamp(10rem, 30svh, 18rem);
+    border-radius: .65rem;
+  }
+  .sequence-mobile-copy {
+    display: grid;
+    padding: .9rem 0 .6rem;
+  }
+  .sequence-mobile-slide {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 550ms ease, transform 650ms cubic-bezier(.22,1,.36,1);
+    pointer-events: none;
+  }
+  .sequence-mobile-slide.is-upcoming { transform: translateY(12px); }
+  .sequence-mobile-slide.is-active { opacity: 1; transform: translateY(0); }
+  .sequence-mobile-slide h2 {
+    margin: .35rem 0;
+    color: #fff;
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -.045em;
+  }
+  .sequence-mobile-slide p { margin: 0; color: #d6e3e9; line-height: 1.5; }
+  .sequence-steps { opacity: 0; pointer-events: none; }
+  .sequence-step {
+    display: block;
+    height: 42svh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+  }
+}
+@media (max-width: 600px) {
+  .sequence-visual { top: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sequence-mobile-slide { transition: none; transform: none; }
+}
+
+.photo-sequence-layout { position: relative; }
+
+/* Inline photos rotate through the three positions without reflowing the text. */
+.inline-photo-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: inline-photo-cycle 12s ease-in-out var(--photo-delay, 0s) infinite both;
+}
+.inline-photo-layer.is-initial { opacity: 1; }
+.inline-photo-layer img { object-fit: cover; }
+@keyframes inline-photo-cycle {
+  0%, 26% { opacity: 1; transform: scale(1); }
+  33.333%, 93% { opacity: 0; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Flowing gold on highlighted words and brand accents. */
+.editorial-heading h2 span {
+  background-image: linear-gradient(90deg, #f1ca38, #fff098 28%, #e5b62a 55%, #f7d94e 78%, #f1ca38);
+  background-size: 260% 35%;
+  background-repeat: no-repeat;
+  background-position: 0% 96%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: gold-highlight-flow 7s ease-in-out infinite alternate;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 span, .sequence-number, .footer-motto {
+    background-image: linear-gradient(100deg, #f5c928, #fff2a1 30%, #e9b829 55%, #f5c928 80%);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gold-text-flow 7s ease-in-out infinite alternate;
+  }
+}
+.kicker {
+  animation: gold-ink-flow 7s ease-in-out infinite alternate;
+}
+.cta-panel .kicker, .page-hero .kicker, .profile .kicker {
+  animation-name: gold-light-flow;
+}
+@keyframes gold-highlight-flow {
+  from { background-position: 0% 96%; }
+  to { background-position: 100% 96%; }
+}
+@keyframes gold-text-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes gold-ink-flow {
+  from { color: #896600; }
+  to { color: #a77d0a; }
+}
+@keyframes gold-light-flow {
+  from { color: #f5c928; }
+  to { color: #ffeb93; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inline-photo-layer, .editorial-heading h2 span, .hero h1 span,
+  .sequence-number, .footer-motto, .kicker { animation: none !important; }
+  .inline-photo-layer { opacity: 0; }
+  .inline-photo-layer.is-initial { opacity: 1; }
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .site-footer b, .profile strong.gold {
+    background-image: linear-gradient(100deg, #f5c928, #fff2a1 30%, #e9b829 55%, #f5c928 80%);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gold-text-flow 7s ease-in-out infinite alternate;
+  }
+}
+span.gold, strong.gold { animation: gold-ink-flow 7s ease-in-out infinite alternate; }
+.profile strong.gold { animation-name: gold-text-flow; }
+@media (prefers-reduced-motion: reduce) {
+  .site-footer b, .profile strong.gold, span.gold, strong.gold { animation: none !important; }
+}
+
+
+
+/* Extend the drawing from the task to its clipboard illustration. */
+@supports (animation-timeline: scroll()) {
+  .work-row { position: relative; isolation: isolate; }
+  .work-row::after {
+    top: 50%;
+    left: calc(3rem + 1rem);
+    right: 1.5rem;
+    width: auto;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .work-room {
+    justify-self: start;
+    padding-inline: .4rem;
+    background: #e7f1eb;
+  }
+  @media (max-width: 700px) {
+    .work-row::after { left: calc(1.8rem + .6rem); right: 1.3rem; }
+  }
+}
+
+.inline-photo-layer { animation-play-state: paused; }
+.inline-story.is-visible .inline-photo-layer { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .inline-photo-layer { animation: none !important; }
+}
+
+
+/* Footer invitation and lightweight entrance. */
+.footer-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+.footer-invitation h2 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.05em; line-height: 1.1; }
+.footer-invitation .kicker { color: var(--gold); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-invitation {
+      animation: footer-appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+      animation-duration: auto;
+    }
+  }
+}
+@keyframes footer-appear {
+  from { opacity: .5; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 700px) {
+  .footer-invitation { flex-direction: column; align-items: flex-start; }
+}
+
+/* Shared finishing details for interior pages. */
+.page-hero { background: linear-gradient(120deg, var(--navy-deep), var(--navy)); }
+.about-layout .profile, .form-card { border-radius: .8rem; }
+.service-detail summary { padding-inline: .5rem; }
+.service-detail[open] summary { color: #267968; }
+.site-footer .kicker { color: var(--gold); animation-name: gold-light-flow; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-invitation { animation: none !important; }
+}
+
+/* Native scrolling with Bagho's dark track and rounded thumb. */
+html {
+  scrollbar-color: #6e918f #102e40;
+  scrollbar-width: thin;
+}
+@supports selector(::-webkit-scrollbar) {
+  html { scrollbar-color: auto; scrollbar-width: auto; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #102e40; }
+  ::-webkit-scrollbar-thumb {
+    background: #6e918f;
+    border: 2px solid #102e40;
+    border-radius: 20px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #f5c928; }
+  ::-webkit-scrollbar-corner { background: #102e40; }
+}
+@media (forced-colors: active) {
+  html { scrollbar-color: auto; }
+}
+
+/* Footer-inspired gold tape scrollbar. */
+html { scrollbar-color: #e6bc29 #0e2e46; }
+@supports selector(::-webkit-scrollbar) {
+  html { scrollbar-color: auto; }
+  ::-webkit-scrollbar { width: 14px; height: 14px; }
+  ::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, #0e2e46, #173e5b);
+    border-left: 1px solid #296078;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid #0e2e46;
+    border-radius: 10px;
+    background: repeating-linear-gradient(145deg,
+      #f5c928 0px, #f5c928 6px,
+      #d7aa22 6px, #d7aa22 9px,
+      #267968 9px, #267968 11px);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: repeating-linear-gradient(145deg,
+      #ffe478 0px, #ffe478 6px,
+      #f5c928 6px, #f5c928 9px,
+      #369780 9px, #369780 11px);
+  }
+}
+@media (forced-colors: active) { html { scrollbar-color: auto; } }

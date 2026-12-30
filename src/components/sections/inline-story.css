@@ -1,0 +1,49 @@
+.story-word {
+  white-space: nowrap;
+}
+
+/* The gap: its width opens and closes, so the words slide apart and together. */
+.story-gap {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0.94em;
+  margin-left: 0;
+  vertical-align: -0.12em;
+  transition:
+    width 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    margin-left 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.story-gap.is-open {
+  width: 2.2em;
+  margin-left: 0.22em;
+}
+
+/* The photo: shrinks away on close, springs out on open. */
+.story-pill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.45s ease-in,
+    opacity 0.4s ease-in;
+}
+
+.story-gap.is-open .story-pill {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s,
+    opacity 0.35s ease-out 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-gap,
+  .story-gap .story-pill {
+    transition: none;
+  }
+}

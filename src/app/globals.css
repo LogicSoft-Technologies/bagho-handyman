@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --navy: #173e5b;
   --navy-deep: #0e2e46;
@@ -22,7 +30,7 @@ body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font-family: var(--font-jakarta), "Inter", system-ui, Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
 }
 a {
@@ -724,5 +732,208 @@ img {
   }
   .form-card {
     padding: 1.5rem;
+  }
+}
+:root { --header-height: 6rem; }
+
+/* one less effect for the browser to apply to every video frame */
+video.hero-bg { filter: none; }
+
+/* stops the large logo covering the titles on your other pages */
+@media (min-width: 768px) {
+  .page-hero { padding-top: 13.5rem; }
+}
+
+/* keeps the hero buttons higher up on laptop screens */
+@media (min-width: 951px) {
+  .hero-content { padding-bottom: 8rem; }
+}
+
+/* Cleaning-inspired transitions */
+.hero {
+  background: linear-gradient(125deg, #12384a, #245b61 55%, #12384a);
+}
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #18766c;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 360ms cubic-bezier(.22, 1, .36, 1);
+}
+.button:hover::before, .button:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+.button:hover, .button:focus-visible {
+  color: #fff;
+  border-color: #18766c;
+}
+.site-header nav a, .hero-services-link {
+  position: relative;
+}
+.site-header nav a::after, .hero-services-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+.site-header nav a:hover::after, .site-header nav a:focus-visible::after,
+.hero-services-link:hover::after, .hero-services-link:focus-visible::after {
+  transform: scaleX(1);
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-color 260ms ease, box-shadow 260ms ease;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, #d9eee6, #f1f8f0);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 420ms cubic-bezier(.22, 1, .36, 1);
+}
+.card:hover::before, .card:focus-within::before {
+  clip-path: inset(0 0 0 0);
+}
+.card:hover, .card:focus-within {
+  border-top-color: #258577;
+  box-shadow: 0 10px 24px rgba(20, 70, 65, .12);
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #258577;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .button::before, .card, .card::before,
+  .site-header nav a::after, .hero-services-link::after {
+    transition: none;
+  }
+  .hero video { transition: none !important; }
+}
+.button-gold:hover { background: var(--gold); }
+.button-outline:hover { background: transparent; }
+
+/* Navigation uses the current header's data attribute. */
+header[data-site-header] nav a {
+  position: relative;
+}
+header[data-site-header] nav .group > a::after,
+header[data-site-header] nav[aria-label="Mobile"] a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #f2c73d;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+header[data-site-header] nav .group > a:hover::after,
+header[data-site-header] nav .group > a:focus-visible::after,
+header[data-site-header] nav[aria-label="Mobile"] a:hover::after,
+header[data-site-header] nav[aria-label="Mobile"] a:focus-visible::after {
+  transform: scaleX(1);
+}
+header[data-site-header] nav[aria-label="Main"] > a {
+  isolation: isolate;
+  overflow: hidden;
+}
+header[data-site-header] nav[aria-label="Main"] > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffe58a;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 360ms cubic-bezier(.22, 1, .36, 1);
+}
+header[data-site-header] nav[aria-label="Main"] > a:hover::before,
+header[data-site-header] nav[aria-label="Main"] > a:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  header[data-site-header] nav a::after,
+  header[data-site-header] nav a::before { transition: none !important; }
+}
+
+/* Raised controls and small maintenance particles */
+.button, header[data-site-header] nav[aria-label="Main"] > a {
+  overflow: visible;
+  transform: perspective(700px) translateY(0) rotateX(0);
+  transform-origin: center bottom;
+  transition: transform 220ms ease, box-shadow 220ms ease, color 220ms ease;
+}
+.button {
+  box-shadow: 0 3px 0 rgba(16, 51, 57, .24);
+}
+.button:hover, .button:focus-visible,
+header[data-site-header] nav[aria-label="Main"] > a:hover,
+header[data-site-header] nav[aria-label="Main"] > a:focus-visible {
+  transform: perspective(700px) translateY(-4px) rotateX(7deg);
+  box-shadow: 0 5px 0 rgba(16, 51, 57, .22), 0 12px 20px rgba(16, 51, 57, .2);
+}
+.button:active, header[data-site-header] nav[aria-label="Main"] > a:active {
+  transform: perspective(700px) translateY(1px) rotateX(2deg);
+  box-shadow: 0 1px 0 rgba(16, 51, 57, .24);
+}
+.button::after, header[data-site-header] nav[aria-label="Main"] > a::after {
+  content: "";
+  position: absolute;
+  inset: -15px -13px;
+  pointer-events: none;
+  opacity: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23e5bd61%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%228%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22173%22%20cy%3D%2212%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%2226%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2252%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%2254%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2365b8a3%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2029l7%207m-2-9l5%205m-3%204l-4%204m6-10l-5%205%22%2F%3E%3Cpath%20d%3D%22M179%2034l8%207m-6-11l5%205m-5%205l-4%204%22%2F%3E%3Cpath%20d%3D%22M31%2014l4-4m-2%208l5-2m122-5l4%204m-5%203l5%202%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f4d887%22%3E%3Cpath%20d%3D%22M8%2039l2-3%202%203-2%203zM192%2014l2-3%202%203-2%203zM23%2058l2-3%202%203-2%203z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.button:hover::after, .button:focus-visible::after,
+header[data-site-header] nav[aria-label="Main"] > a:hover::after,
+header[data-site-header] nav[aria-label="Main"] > a:focus-visible::after {
+  animation: maintenance-particles 850ms ease-out 2;
+}
+@keyframes maintenance-particles {
+  0% { opacity: 0; transform: translateY(5px) scale(.86); }
+  22% { opacity: 1; }
+  65% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-10px) scale(1.08); }
+}
+.card {
+  transform: perspective(1000px) translateY(0) rotateX(0);
+  transform-origin: center bottom;
+  transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+.card:hover, .card:focus-within {
+  transform: perspective(1000px) translateY(-4px) rotateX(2deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .button:hover, .button:focus-visible, .card, .card:hover,
+  .card:focus-within, header[data-site-header] nav[aria-label="Main"] > a,
+  header[data-site-header] nav[aria-label="Main"] > a:hover,
+  header[data-site-header] nav[aria-label="Main"] > a:focus-visible {
+    transform: none;
+    transition: none;
+  }
+  .button::after, header[data-site-header] nav[aria-label="Main"] > a::after {
+    animation: none !important;
+    display: none;
   }
 }

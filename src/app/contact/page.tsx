@@ -15,10 +15,10 @@ export default function ContactPage() {
           </p>
         </div>
       </section>
-      <section className="section">
+      <section className="editorial-section">
         <div className="shell contact-layout">
-          <div>
-            <p className="kicker">Veteran-owned & operated</p>
+          <div data-reveal>
+            <p className="editorial-label">Veteran-owned & operated</p>
             <h2>{business.name}</h2>
             <p className="prose">
               Owner/operator: <strong>{business.owner}</strong>
@@ -55,3 +55,4 @@ export default function ContactPage() {
     </>
   );
 }
+

@@ -1,0 +1,189 @@
+/* Service cards: photo first, video painted on, tape measure along the foot.
+   Motion uses transform, opacity and one clip-path, so it stays light. */
+.service-card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.9rem, 1.6vw, 1.4rem);
+  max-width: 74rem;
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+.service-card-grid .service-visual-card.service-visual-card,
+.service-card-grid .service-visual-card.service-visual-card:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.service-visual-card {
+  --reveal: 4.5rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-column: span 2;
+  height: clamp(23rem, 32vw, 27rem);
+  border-radius: 4px;
+  background: #0e2e46;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease;
+}
+.service-visual-card:nth-child(-n + 2) { grid-column: span 3; }
+
+/* photo, video and shade */
+.service-card-image { position: absolute; inset: 0; overflow: hidden; }
+.service-card-image img { object-fit: cover; transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+.service-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 28%, rgb(8 28 42 / .6) 58%, rgb(8 28 42 / .95));
+}
+.service-card-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .35s ease;
+}
+.is-playing .service-card-preview {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .65s cubic-bezier(.45, 0, .25, 1);
+}
+
+/* gold roller that lays the video down */
+.service-card-roller { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
+.service-card-roller::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  width: 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #9a780d, #ffe27a 35%, #f5c928 60%, #8a6a08);
+  box-shadow: 5px 0 12px rgb(0 0 0 / .35);
+}
+.is-playing .service-card-roller { animation: card-roll .85s both; }
+@keyframes card-roll {
+  0% { transform: translateX(0); opacity: 0; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  10% { opacity: 1; }
+  76.5% { transform: translateX(100%); opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* words */
+.service-card-copy {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0 1.4rem 1rem;
+}
+.service-card-copy h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.service-card-copy p { margin: .4rem 0 0; color: #dbe6ec; font-size: .95rem; line-height: 1.5; }
+.service-card-arrow {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(255 255 255 / .5);
+  border-radius: 4px;
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+}
+.service-card-extra {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--reveal);
+  overflow: hidden;
+}
+.service-card-extra ul {
+  margin: 0;
+  padding: 0 1.4rem 0 2.4rem;
+  color: #fff;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.service-card-extra li::marker { color: #f5c928; }
+.service-card-copy { margin-bottom: var(--reveal); }
+
+/* tape measure */
+.service-card-tape {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, #142f43 0 2px, transparent 2px 40px) bottom / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, #142f43 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat,
+    #f5c928;
+}
+.service-card-tape::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  background: #cfd6db;
+}
+
+/* mouse users: details and tape slide in on hover or keyboard focus */
+@media (hover: hover) and (pointer: fine) {
+  .service-card-copy { margin-bottom: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .service-card-extra { opacity: 0; transition: opacity .3s ease; }
+  .service-card-tape { transform: translateX(-101%); transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+  .service-visual-card:is(:hover, :focus-visible) {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 40px rgb(14 46 70 / .3);
+  }
+  .service-visual-card:is(:hover, :focus-visible) .service-card-image img { transform: scale(1.06); }
+  .service-visual-card:is(:hover, :focus-visible) .service-card-copy { transform: translateY(calc(var(--reveal) * -1)); }
+  .service-visual-card:is(:hover, :focus-visible) .service-card-extra { opacity: 1; }
+  .service-visual-card:is(:hover, :focus-visible) .service-card-tape { transform: translateX(0); }
+  .service-visual-card:is(:hover, :focus-visible) .service-card-arrow {
+    border-color: #f5c928;
+    background: #f5c928;
+    color: #142f43;
+  }
+  /* the other cards step back (replaces the full-page blur) */
+  .service-visual-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: #0e2e46;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .service-card-grid:has(.service-visual-card:hover) .service-visual-card:not(:hover)::after { opacity: .4; }
+}
+
+@media (max-width: 1000px) {
+  .service-visual-card:nth-child(n) { grid-column: span 3; }
+  .service-visual-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .service-visual-card:nth-child(n) { grid-column: 1 / -1; height: 23rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-visual-card, .service-visual-card * { transition: none !important; }
+  .service-visual-card:is(:hover, :focus-visible),
+  .service-visual-card:is(:hover, :focus-visible) .service-card-image img { transform: none; }
+}
+.service-detail { scroll-margin-top: calc(var(--header-height) + 1rem); }

@@ -1,0 +1,42 @@
+export const serviceCards = [
+  {
+    id: "home-maintenance",
+    title: "Home maintenance",
+    description: "Drywall, doors, caulking and everyday repairs.",
+    image: "/images/maintenance/hardware-pexels.webp",
+    position: "45% center",
+    credit: "https://www.pexels.com/photo/handyman-installing-window-frame-with-drill-in-house-5691544/",
+  },
+  {
+    id: "interior-upgrades",
+    title: "Interior upgrades",
+    description: "Painting, flooring, trim and custom storage.",
+    image: "/images/maintenance/painting-pexels.webp",
+    position: "55% center",
+    credit: "https://www.pexels.com/photo/man-painting-the-wall-6474471/",
+  },
+  {
+    id: "carpentry-exterior",
+    title: "Carpentry & exterior",
+    description: "Wood repairs, decks, fencing and upkeep.",
+    image: "/images/maintenance/carpentry-card.webp",
+    position: "center center",
+    credit: "https://www.pexels.com/photo/a-person-measuring-a-wood-plank-4980787/",
+  },
+  {
+    id: "fixtures-assembly",
+    title: "Fixtures & assembly",
+    description: "Mounting, lighting, furniture and fixtures.",
+    image: "/images/maintenance/fixtures-card.webp",
+    position: "center 45%",
+    credit: "https://www.pexels.com/photo/modern-pendant-light-fixture-in-wood-interior-31206787/",
+  },
+  {
+    id: "plumbing-electrical",
+    title: "Minor plumbing & electrical",
+    description: "Faucets, switches and small replacements.",
+    image: "/images/maintenance/plumbing-pexels.webp",
+    position: "center center",
+    credit: "https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/",
+  },
+] as const;

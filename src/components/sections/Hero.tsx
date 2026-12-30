@@ -1,6 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Cog, House, Play, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowRight, Cog, House, ShieldCheck, Wrench } from "lucide-react";
+import HeroVideo from "@/components/sections/HeroVideo";
+
+const HERO_VIDEOS = ["/videos/drill-lite.mp4", "/videos/paint-lite.mp4", "/videos/clean-lite.mp4"];
 
 const credentials = [
   { icon: House, primary: "5+ Years", secondary: "U.S. Trusted Service" },
@@ -12,26 +14,14 @@ const credentials = [
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <Image
-        src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2200&q=85"
-        alt="Professional handyman completing a home repair project"
-        fill
-        priority
-        sizes="100vw"
-        className="hero-bg"
-      />
-      <div className="hero-overlay" aria-hidden="true" />
-
-      <div className="container hero-content">
+      <HeroVideo sources={HERO_VIDEOS} className="hero-bg" />
+      <div className="hero-overlay" data-tone="dark" aria-hidden="true" />
+      <div className="container hero-content !pt-36 md:!pt-56">
         <p className="hero-kicker">
           <span aria-hidden="true" />
           Your Trusted Handyman Partner in Florida
         </p>
-        <h1 id="hero-heading">
-          Handyman Services
-          <br />
-          in <span>Central Florida</span>
-        </h1>
+        <h1 id="hero-heading">Handyman Services<br />in <span>Central Florida</span></h1>
         <p className="hero-lead">
           From repairs and home maintenance to thoughtful upgrades, we handle
           your to-do list with honest work and craftsmanship you can see.
@@ -41,23 +31,16 @@ export function Hero() {
             Get a Free Estimate <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <Link className="hero-services-link" href="/services">
-            <span className="play-circle">
-              <Play size={16} fill="currentColor" aria-hidden="true" />
-            </span>
             <span>View Services</span>
           </Link>
         </div>
       </div>
-
       <div className="hero-trust-bar">
         <div className="container hero-trust-grid">
           {credentials.map(({ icon: Icon, primary, secondary }) => (
             <div className="hero-trust-item" key={primary}>
               <Icon aria-hidden="true" />
-              <span>
-                <strong>{primary}</strong>
-                {secondary && <small>{secondary}</small>}
-              </span>
+              <span><strong>{primary}</strong>{secondary && <small>{secondary}</small>}</span>
             </div>
           ))}
         </div>
@@ -65,3 +48,5 @@ export function Hero() {
     </section>
   );
 }
+
+

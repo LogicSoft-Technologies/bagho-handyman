@@ -1,5 +1,25 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { serviceGroups } from "@/data/site";
+import { ArrowRight } from "lucide-react";
+import ServiceDirectory from "@/components/sections/ServiceDirectory";
+import { SectionLabel } from "@/components/sections/Editorial";
 
-export default function ServicesPage(){return <><section className="page-hero"><div className="shell"><p className="kicker">Comprehensive home solutions</p><h1>From Quick Fixes to Home Renovations</h1><p>Guided by Honor, Courage, and Commitment, Bagho Handyman Services handles the repairs, installations, and renovation projects you don’t have the time, tools, or desire to tackle.</p></div></section><section className="section section-wash"><div className="shell"><div className="service-grid">{serviceGroups.map(group=><article className="card" key={group.title}><Check className="gold"/><h3>{group.title}</h3><ul>{group.items.map(item=><li key={item}>{item}</li>)}</ul></article>)}<article className="card" style={{background:"var(--navy)",color:"white"}}><p className="kicker">Custom honey-do lists</p><h3>Have Multiple Small Tasks?</h3><p style={{color:"#d4e1e8"}}>Combine several repairs, installations, or maintenance items into a single convenient visit. Remember—no job is too small.</p><Link className="button button-gold" href="/contact" style={{marginTop:"1.2rem"}}>Send Your To-Do List <ArrowRight size={18}/></Link></article></div></div></section></>}
+export default function ServicesPage() {
+  return <>
+    <section className="page-hero"><div className="shell">
+      <p className="kicker">Comprehensive home solutions</p>
+      <h1>From Quick Fixes to Home Renovations</h1>
+      <p>Bagho Handyman Services handles the repairs, installations, and renovation projects on your home’s list.</p>
+    </div></section>
+    <section className="editorial-section"><div className="shell">
+      <div className="editorial-heading" data-reveal>
+        <SectionLabel>Service directory</SectionLabel>
+        <h2>Find the right <span>help.</span></h2>
+        <p>Explore our maintenance and improvement services. Open a category to see what we can help with.</p>
+      </div>
+      <ServiceDirectory />
+      <Link className="button button-navy editorial-link" href="/contact">Send your to-do list <ArrowRight size={18}/></Link>
+    </div></section>
+  </>;
+}
+
+
